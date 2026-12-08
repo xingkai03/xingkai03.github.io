@@ -99,29 +99,40 @@
 	CMS.registerPreviewStyle('https://cdn.jsdelivr.net/npm/katex@0.16.27/dist/katex.min.css');
 	CMS.registerPreviewStyle(
 		`
-		@font-face { font-family: "Atkinson"; src: url("${origin}/fonts/atkinson-regular.woff") format("woff"); font-weight: 400; }
-		@font-face { font-family: "Atkinson"; src: url("${origin}/fonts/atkinson-bold.woff") format("woff"); font-weight: 700; }
+		@font-face { font-family: "Source Serif 4"; src: url("${origin}/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; }
+		@font-face { font-family: "Source Serif 4"; src: url("${origin}/fonts/source-serif-4-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; }
+		@font-face { font-family: "Inter"; src: url("${origin}/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
 		body { margin: 0; background: #fff; }
 		.site-preview {
-			font-family: "Atkinson", sans-serif; font-size: 18px; line-height: 1.7;
-			color: rgb(34, 41, 57); max-width: 720px; margin: 0 auto; padding: 1.5em 1em 4em;
+			font-family: "Source Serif 4", Georgia, serif; font-size: 20px; line-height: 1.75;
+			color: #242424; max-width: 720px; margin: 0 auto; padding: 1.5em 1em 4em;
 		}
-		.site-preview h1, .site-preview h2, .site-preview h3, .site-preview h4 { color: rgb(15, 18, 25); line-height: 1.2; margin: 0 0 0.5rem; }
-		.site-preview h1 { font-size: 2.6em; margin-top: 0.25rem; }
-		.site-preview h2 { font-size: 2em; margin-top: 1.5rem; }
-		.site-preview h3 { font-size: 1.6em; margin-top: 1.25rem; }
-		.site-preview .date { color: rgb(96, 115, 159); margin: 1em 0 0; }
+		.site-preview h1, .site-preview h2, .site-preview h3, .site-preview h4, .site-preview h5 {
+			font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em;
+			color: #111; line-height: 1.2; margin: 1.8em 0 0.6em;
+		}
+		.site-preview h1 { font-size: 2.4em; margin-top: 0.25rem; }
+		.site-preview h2 { font-size: 1.45em; }
+		.site-preview h3 { font-size: 1.2em; }
+		.site-preview h4 { font-size: 1em; }
+		.site-preview .date { font-family: "Inter", sans-serif; font-size: 0.8em; color: rgb(96, 115, 159); margin: 1em 0 0; }
 		.site-preview .hero { display: block; width: 100%; border-radius: 12px; }
 		.site-preview hr { border: none; border-top: 1px solid rgb(229, 233, 240); margin: 1em 0 1.5em; }
 		.site-preview a { color: #2337ff; }
+		.site-preview p { margin: 0 0 1.1em; }
+		.site-preview ul, .site-preview ol { margin: 0 0 1.1em; padding-left: 1.5em; }
+		.site-preview li { margin: 0.25em 0; }
 		.site-preview img { max-width: 100%; height: auto; border-radius: 8px; display: inline-block; vertical-align: top; }
-		.site-preview code { padding: 2px 5px; background: rgb(229, 233, 240); border-radius: 2px; }
-		.site-preview pre { padding: 1.5em; border-radius: 8px; background: rgb(229, 233, 240); overflow-x: auto; }
+		.site-preview code { padding: 0.15em 0.35em; background: #f2f2f2; border-radius: 4px; font-size: 0.82em; }
+		.site-preview pre { padding: 1.5em; border-radius: 8px; background: rgb(229, 233, 240); overflow-x: auto; font-size: 0.85em; line-height: 1.55; }
 		.site-preview pre > code { padding: 0; background: none; }
-		.site-preview blockquote { border-left: 4px solid #2337ff; padding: 0 0 0 20px; margin: 0; font-size: 1.1em; }
-		.site-preview table { border-collapse: collapse; }
-		.site-preview th, .site-preview td { border: 1px solid rgb(229, 233, 240); padding: 0.3em 0.6em; }
+		.site-preview blockquote { border-left: 3px solid #242424; padding: 0 0 0 1.2em; margin: 1.5em 0; font-style: italic; }
+		.site-preview table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.5em 0; font-family: "Inter", sans-serif; font-size: 0.8em; line-height: 1.45; }
+		.site-preview th, .site-preview td { padding: 0.45em 0.8em; text-align: left; vertical-align: top; }
+		.site-preview th { border-bottom: 2px solid #242424; font-weight: 600; }
+		.site-preview td { border-bottom: 1px solid #e6e6e6; }
 		.site-preview .katex-display { overflow-x: auto; overflow-y: hidden; }
+		.site-preview .katex { white-space: nowrap; }
 		.site-preview .math-error { color: #c00; }
 		.site-preview mark { padding: 0 0.15em; border-radius: 3px; background: #fff1a8; color: inherit; }
 		`,
