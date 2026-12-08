@@ -38,5 +38,40 @@ In the figure, NW=3 and T=2s, so W = 1.5Hz. The peak at 10Hz is spead over 8.5Hz
 
 DPSS tapers (discrete prolate spheroidal sequences, also called Slepian sequences) have no closed-form formula. They are defined by an optimisation problem.
 
-The whole idea is about best energy concentration at band \[-W, W\] 
+The whole idea is about best energy concentration at band \[-W, W\], with as little leakage as possible.
 
+$$
+v[n] \xrightarrow{FT} V(f)=\sum_{n=0}^{N-1}v[n]e^{-i2\pi fn}
+$$
+
+$f$ and $W$ here are **cycles per sample**, $W=W_{Hz}/f_s$
+
+$$
+\lambda = \frac{\displaystyle\int_{-W}^{W} |V(f)|^2\, df}{\displaystyle\int_{-1/2}^{1/2} |V(f)|^2\, df}$$
+Maximising $\lambda$ turns into this eigenvalue equation (some math here is omitted...)
+
+$$\sum_{m=0}^{N-1} \frac{\sin\big(2\pi W (n-m)\big)}{\pi (n-m)}\; v_k[m] \;=\; \lambda_k\, v_k[n]$$
+
+- It's a sinc matrix.
+- Its eigenvectors are DPSS tapers.
+- Its eigenvalues give each taper's concentration
+
+Properties:
+- Orthonormal
+- Taper k has k zero-crossings
+- Even and odd symmetry alternate
+- Shape of $v_0$ looks almost like a Gaussian or Kaiser window.
+
+
+## AdaBoost
+
+https://www.youtube.com/watch?v=LsK-xG1cLYA
+
+A stump is a tree with depth of 2 and only 2 leaf nodes.
+
+In AdaBoost, each stump is assigned with a different voting weight
+
+Each stump is made by taking the previous stump's mistakes into account
+
+## Gradient Boosting
+## XGBoost

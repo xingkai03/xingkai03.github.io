@@ -327,7 +327,424 @@ normal, binomial, Poisson, gamma, exponential. They share a known mean–varianc
 
 Linear regression
 
+# 6 Statistics of Agreement
+
+## 
 # R
 
 # Seminar
 
+## 
+
+## General Instructions (all seminars)
+
+- Submit written solutions to all tasks before the deadline (pdf on Canvas, ideally with the most important parts of the code).
+- Prepare an oral presentation of the solution for each task, about ==15 minutes==, leaving time for questions and discussion. At the seminar the teacher picks a group member at random to present.
+- Every group member should take part in the statistical decisions on all tasks and be able to defend the solutions.
+- Expected workload: about ==15 hours per person== per seminar.
+- The course book and lectures are not the only sources. Look in the research/educational literature and online for statistics and R methods, and try methods not covered in the book or lectures.
+
+## Seminar 1: Human Prion Disease
+
+Due: Sun 20 Sep 2026, 23:59
+
+### Background: Human Prion Disease
+
+Human prion diseases are a group of potentially transmissible diseases. The host protein misfolds into an abnormal, pathogenic protein rich in ==$\beta$-pleated sheets==, which aggregates in the brain and causes neurological damage. They are rare (an estimated 1-2 deaths per million per year, with a similar incidence), but the outcome is severe: progressive and fatal neurodegeneration.
+
+Prion diseases such as ==Creutzfeldt-Jakob disease (CJD)== were first recognised in the 1920s, but the protein folding hypothesis was only proposed in the 1980s. After the widely publicised mad cow disease outbreak in the 1990s (which led to human CJD cases), the World Health Organization (WHO) set up a global surveillance programme. This drove research into better diagnosis and new medicines. Still, these diseases are thought to be underdiagnosed, have increased over the past decades, and have no existing treatment.
+
+Prion disease is thought to depend on the presence of cellular prion protein. In mice, completely removing the ==*Prnp* gene== gives resistance to prion disease. This led to a candidate human therapy based on ==small interfering RNA (siRNA)==: molecules that cut up the RNA encoding the prion protein.
+
+> Figure: the prion pathogenic cascade targeted by the candidate drug. Source: Dimopoulos et al. 2026, https://www.sciencedirect.com/science/article/pii/S0306452226003696
+
+A small biotech startup is developing the siRNA candidate drug, currently at the ==preclinical animal testing== stage. You and your team support the researchers with the data analysis.
+
+### Task 1: Investigating Prion Disease Biomarkers
+
+Researchers are investigating potential biomarkers of human prion disease, measured in a cohort of prion disease patients and matched healthy controls (N study participants = 40). Biomarkers, both indicative of neurodegeneration:
+
+- Plasma ==neurofilament light chain (NfL)==, unit: [pg/mL]
+- Plasma tau [pg/mL]
+
+Data: `T1_data.csv`, also with participant id (`ID`) and `Group` (Healthy, Disease).
+
+- Explore the dataset visually and with appropriate statistical analyses.
+- What conclusions can you draw?
+- Describe your statistical approach. Discuss its strengths and weaknesses in the context of ==confirmatory vs exploratory data analysis==.
+
+### Task 2: Clinical Study
+
+In preclinical studies in mouse and sheep models of prion disease, the siRNA candidate showed promising results. It slows the accumulation of misfolded prion protein, giving less neurological damage and lower expression of neural damage biomarkers. After three months of treatment, animals showed stabilised or lowered NfL compared with untreated disease.
+
+A ==parallel design== clinical study will be run in two matched groups of prion disease patients: one on the experimental treatment, one treatment control group. NfL is measured three months after treatment.
+
+- Suggest the number of study participants needed to detect a ==20% reduction in the geometric mean of NfL==, based on the NfL variability seen in the Task 1 dataset.
+- Develop a statistical data analysis plan.
+- Comment on the feasibility and timeline of the design, assuming:
+	- a single centre study recruiting in a region of 10 million inhabitants
+	- an estimated incidence of 1-2 cases per million per year
+	- 20-80% of human prion disease patients meet the inclusion criteria
+- Extract data at your suggested sample size with `hpd_trial_data(nsamplesize_per_arm)` from the library `CM2018rpackage` (you may need to reinstall the course package, see below).
+- Run the analysis according to your plan. What conclusions can be drawn? Investigate and comment on what could happen if the study were replicated.
+- Comment on this approach and contrast it with the approach in Task 1.
+
+Installing the CM2018 R package:
+
+```r
+install.packages("devtools")
+library(devtools)
+install_github("adamdarwichkth/CM2018rpackage")
+library(CM2018rpackage)
+```
+
+### Task 3: The Dose Finding Study
+
+Given the promising results and favourable safety profile, a rudimentary ==multi-centre dose finding study== was run. NfL was measured in human prion disease patients across four arms: control, and experimental treatment at low, medium and high dose. 120 patients in total (30 per arm).
+
+- Define a research question and propose an analysis for ==multiple comparisons==.
+- Run the analysis on `T3_data.csv`.
+- Visualise the data, interpret and comment on the results.
+
+### Task 4: Clinical Outcomes
+
+The NfL data from the dose finding study looked potentially promising, but the primary clinical outcomes for this indication are survival time and functional ability. Researchers therefore also collected the ==Medical Research Council (MRC) Prion Disease Rating Scale (PDRS)==. Data: `T4_data.csv`.
+
+- Explore and present ways of visualising the questionnaire data across the four study arms.
+- Develop visualisations of the PDRS results given the biomarker data in Task 3.
+
+### References & Sources of Inspiration
+
+- Altuna M et al. Role of biomarkers for the diagnosis of prion diseases: a review. Medicina 2022 58(4):473. doi: https://doi.org/10.3390/medicina58040473
+- Colarossi J. Clinical trial of a prion disease drug candidate begins enrolling participants. Broad Institute April 2026 (Accessed: 2026-09-01) url: https://www.broadinstitute.org/news/clinical-trial-prion-disease-drug-candidate-begins-enrolling-participants
+- Dimopoulos D et al. Current genetic approaches for the treatment of prion diseases. Neuroscience 2026 610:136-146. doi: https://doi.org/10.1016/j.neuroscience.2026.06.004
+- Gao L-P et al. Updated global epidemiology atlas of human prion disease. Front Public Health 2024 13(12):1411489. doi: https://doi.org/10.3389/fpubh.2024.1411489
+- Thompson AGB et al. The Medical Research Council Prion Disease Rating Scale: a new outcome measure for prion disease therapeutic trials developed and validated using systematic observational studies. Brain 136(4):1116-1127. doi: https://doi.org/10.1093/brain/awt048
+
+## Seminar 2: Targeting the Gut-Brain Axis for Therapeutics
+
+Due: Sun 1 Nov 2026, 23:59
+
+### Background: The Gut-Brain Axis
+
+The two-way signalling between the gastrointestinal (GI) tract and the brain (the ==gut-brain axis==) has attracted a lot of interest in recent decades. GI hormones (and gut microbiota) are now believed to play an important role in regulating digestion, appetite, metabolism, the immune system, neurological function and much more. This research has produced novel therapies for ==Type II Diabetes Mellitus (T2DM)==, metabolic disease and obesity, and several novel compounds exploiting these mechanisms are under investigation.
+
+> Figure 1: The Microbiota Gut-Brain Axis. Source: Loh et al. 2024, https://www.nature.com/articles/s41392-024-01743-1
+
+You lead the statistical analysis and data modelling at a research institution investigating GI hormone levels and their impact on ==gastric motility== and weight management. The institution's end goal is novel candidate compounds for weight maintenance as a treatment for T2DM.
+
+### Task 1: DiGeHormone - Investigating Factors Influencing Gastric Emptying in Type II Diabetes Mellitus
+
+A large cross-sectional study, ==DiGeHormone== (the digestive hormones study), was carried out in people with T2DM. It aims to investigate the association between a set of endogenous GI hormones, T2DM disease factors and ==gastric emptying (GE)==.
+
+The dataset `Data_T1.csv` has basic demographics, T2DM related factors and GI biomarkers for 560 individuals with a T2DM diagnosis. Variables are in Table 1.
+
+- Explore the dataset with summary statistics and visualisations.
+- Model the data to assess the impact of biomarkers on GE half-life ($t_{1/2}$).
+- Examine the model output(s), diagnose and assess model performance.
+- Explore the behaviour of the model.
+- What conclusions can you draw?
+
+Table 1
+
+| Variable | Unit |
+| --- | --- |
+| GE: gastric emptying half-life ($t_{1/2}$) | minutes |
+| Sex | 0: female, 1: male |
+| Age | years |
+| BW: body weight | kg |
+| BMI: body mass index | kg/m2 |
+| Glucose, fasting | mmol/L |
+| Insulin, fasting | mU/L |
+| HbA1c: haemoglobin A1c | % |
+| Matsuda Index | n/a |
+| HOMA-B: homeostasis model assessment of Beta-cell function | n/a |
+| Diabetes complications | 0: none reported, 1: yes, reported. |
+| Metformin | 0: no metformin, 1: metformin prescription. |
+| Gastrin | pg/mL |
+| CCK: cholecystokinin | pmol/L |
+| Total Ghrelin | pg/mL |
+| Amylin, fasting | pmol/L |
+| Glucagon | pmol/L |
+| GLP-1: glucagon-like peptide 1 | pmol/L |
+| PYY: peptide YY | ng/L |
+| CRP: C-reactive protein | mg/L |
+| IL-6: interleukin-6 | pg/mL |
+| Calcprotectin, fecal | ug/g |
+| I-FABP: intestinal fatty acid-binding protein | pg/mL |
+| Leptin | ng/mL |
+
+### Task 2: The Time Dynamics of Fasted vs. Fed Gastric Emptying in Rat
+
+Biomedical engineers studied gastric retention over time in rats, to better understand the DiGeHormone findings and upcoming studies. GE time dynamics were measured with ==scintigraphy==, a nuclear medicine imaging technique regarded as the gold standard for measuring GE.
+
+Two experiments:
+
+1. Fasted state: scintigraphy of the stomach after radio-labelled water.
+2. Fed state: scintigraphy of the stomach after a radio-labelled high-calorie, high-fat meal.
+
+#### 2A: Scintigraphy
+
+`Data_T2A.csv` has three variables: time [minutes], and volume of gastric content over time for the fasted state (`GE_fasted`) and fed state (`GE_fed`).
+
+- Model fasted gastric emptying (`GE_fasted`) to find the rate and half-life of gastric emptying.
+- Model the fed state gastric emptying profile.
+- Larger studies usually rely on ==secondary parameters== (such as half-life) rather than the time-dynamic profiles.
+	- For the fed state profile, how informative is half-life about the time dynamics?
+	- Can you propose alternative secondary parameters?
+
+#### 2B: 13C-octanoic acid breath test as a surrogate of gastric emptying
+
+Researchers explored whether GE $t_{1/2}$ can be measured with the ==$^{13}$C-octanoic acid breath test==, a less invasive, ==surrogate measurement== of GE, which makes experiments more ethical and cheaper. `Data_T2B.csv` has simultaneous GE $t_{1/2}$ measurements in rats by scintigraphy (`GE_ref`; unit: minutes) and by the breath test (`GE_exp`; unit: minutes).
+
+- Explore the dataset and model the relationship between the two methods of measuring GE.
+- Using simulations or predictions, comment on study design implications of using the breath test instead of scintigraphy.
+
+### Task 3: Dose-Response Curve in Rats
+
+The institute's organic chemists developed a series of analogous ==GLP-1 receptor agonists==. After initial screening, ==DiGeMon-123== looks the most promising at delaying gastric emptying. Hypothesis: gastric retention gives higher satiety, which promotes weight loss or maintenance and improves metabolic disease biomarkers.
+
+Preclinical pharmacologists studied DiGeMon-123's effect on gastric retention at 30 minutes in ==Zucker rats== (an animal model of obesity), at a low, medium and high dose (5, 10 and 20 mg). Gastric retention is the percentage of gastric content retained [%] at 30 minutes. Data: `Data_T3.csv` (one row per rat).
+
+- From the dose-response data, predict the dose needed for 50% retention of gastric content at 30 minutes.
+- Predict the dose that gives 80% gastric retention at 30 minutes.
+
+Only continue after you have made and documented your model predictions. (The aim of the course is the learning journey and reasoning, not perfect models.)
+
+- New study data is available for 50, 100 and 150 mg (`Data_T3B.csv`). Compare your predictions with the data.
+- If needed, suggest how to refine your model, and update it.
+- Considering only the pharmacological effect (gastric retention at 30 minutes) while keeping exposure as low as possible (lowest possible dose), which dose would you suggest for a follow-up experiment?
+
+### Task 4: The Follow-up Study of DiGeMon-123 in Rats
+
+The researchers ran a follow-up parallel study in obese Zucker rats, repeatedly given DiGeMon-123 according to your recommendations, and recorded their ==Lee index== (a measure of obesity in rats).
+
+`Data_T4.csv` has treatment (`TRT` - 0: control, 1: treated with DiGeMon-123), `Time` (treatment time in weeks) and `LeeIdx` (Lee Index).
+
+- Model the data to investigate whether the GLP-1 receptor agonist affects the Lee index.
+- Present and discuss your findings.
+
+## Seminar 3: Small Cell Lung Cancer
+
+Due: Sun 15 Nov 2026, 23:59
+
+### Background: Small Cell Lung Cancer
+
+==Small cell lung cancer== is one of the deadliest cancers, with far fewer modern treatment options than non-small cell lung cancer, so efforts to discover new treatments are needed. You are part of an EU-funded research consortium studying the epidemiology of small cell lung cancer and investigating ==drug repurposing== of existing cancer treatments for it.
+
+### Task 1: The EUxThorax Cohort Study
+
+A large cross-sectional study, ==EUxThorax==, studied the incidence of small cell lung cancer in five metropolitan regions across Europe, each with a population sample of about 2 million inhabitants.
+
+`Data_T1.csv` variables:
+
+| Variable | Description |
+| --- | --- |
+| NewCases | Number of new cases of small cell lung cancer over one year. |
+| Npopulation | Population number of the subgroup (region-sex-age strata). |
+| Region | 5 levels: regions 1 to 5. |
+| AgeGroup | 3 levels: 20-39 years, 40-59 years, 60-79 years. |
+| Sex | 2 levels: male, female |
+| CLIstd | Standardised composite lifestyle index (CLI): accounting for e.g., physical activity, diet, sleep, stress management, alcohol consumption, etc. |
+| SmokingPrevalence | [fraction smokers] |
+| BMImedian | Body Mass Index, median [kg/m2] |
+
+- Explore the dataset.
+- Develop a model of the trends in new small cell lung cancer cases across the recorded population variables.
+- Analyse the model outputs and examine model performance.
+
+### Task 2: Tumour Models in Mice for Studying Treatment Effect
+
+Organic chemists and drug metabolism-pharmacokinetic researchers have identified an experimental small cell lung cancer treatment, provisionally named ==ATCL01X==. Preclinical data suggest it is mainly ==renally cleared== (eliminated through the kidneys), so few interactions with other treatments are expected and it could be easier to manage.
+
+A parallel design preclinical ==pharmacodynamic (PD)== study (PD: the study of drug effect over time) of ATCL01X was carried out in mice with induced tumours and in ==xenograft mice== with human cancer, two different mouse disease models of cancer used in pharmaceutical research.
+
+`Data_T2.csv` columns: `ID`: subject id; `Time`: time from start of study [days]; `DV`: tumour volume [mm3]; `Treatment`: treatment group = 1, control = 0; `Model`: 0 = mice with induced tumours, 1 = xenograft mice.
+
+Study the effect of the experimental treatment on tumour growth:
+
+- Explore the data visually.
+- Propose and develop a statistical model for the treatment effects across the two mouse models.
+- Analyse the model results.
+- Make predictions to explore the impact of treatment and disease model.
+- Comment on the model's ability to predict within and beyond the range of the data (==interpolation and extrapolation==).
+
+### Task 3: Treatment Effect in Late-Stage Small Cell Lung Cancer Patients
+
+After promising preclinical results, a clinical study in late-stage small cell lung cancer patients evaluated ATCL01X against the gold-standard treatment. Data: `Data_T3.csv`, with variables:
+
+`ID`: patient ID; `TreatmentGroup`: Treatment/Control; `Age` [yrs]; `Sex`: Male/Female; `ECOG_PS`: ==ECOG Performance Status==; `GFR`: ==glomerular filtration rate== [mL/min/1.73m2]; `Time`: time of event [weeks]; `Event`: 1: deceased, 0: survived.
+
+- Analyse the data visually.
+- Choose a modelling approach to estimate the treatment effect.
+- Analyse the data.
+- Interpret and discuss how the different variables affect treatment response.
+
+### Task 4: Adverse Effects following Treatment
+
+Extra adverse effect data is available for the Task 3 treatment group. `Data_T4.csv` has IDs from the same treatment group and reported cases of ==neutropaenia== (a potentially serious adverse effect linked to the experimental treatment).
+
+- Combine the Task 3 and Task 4 datasets.
+- Analyse the factors associated with neutropaenia.
+- Interpret the results and reason about possible causes of your findings.
+- What extra information would you like to collect? How would you design a follow-up study?
+
+## Seminar 4: Colorectal Cancer
+
+### Background
+
+Colorectal cancer is often diagnosed at late stages, which limits treatment options and worsens survival. Earlier detection could improve outcomes. Healthcare data combined with statistical modelling and/or machine learning has shown much promise for early detection from a patient's medical history and biochemistry data. Your job is to carry out the clinical evaluations needed before such a model can be implemented for ==clinical decision support==.
+
+### Task 1: Detection of colorectal cancer in primary care
+
+You are designing a clinical study to evaluate a statistical model for colorectal cancer screening in ==primary care== (everyday healthcare that serves as your first point of contact in the health system for routine checkups, common illnesses, injuries, and ongoing health needs).
+
+The control is how accurately general practitioners in primary care refer suspected cases to specialist care for further diagnostic tests. So you run a study on electronic health record data to investigate ==between-physician agreement== in referral practice.
+
+`data_t1.csv`: the referral decisions of two primary care physicians, and whether each patient was diagnosed with colorectal cancer. Both physicians assessed the same 100 patients.
+
+- Investigate and analyse different aspects of the agreement.
+
+
+#### Agreement between physicians
+
+| Rater 1 \ Rater 2 | Refer | No refer | Total |
+| ----------------- | ----- | -------- | ----- |
+| Refer             | 39    | 8        | 47    |
+| No refer          | 13    | 40       | 53    |
+| Total             | 52    | 48       | 100   |
+
+##### Cohen's Kappa
+$$
+p_e=0.52\times 0.47+0.48\times 0.53=0.4988 \\
+\kappa=\frac{p_o-p_e}{1-p_e}=\frac{0.79-0.4988}{1-0.4988}\approx 0.581 \\
+SE(\kappa)=\sqrt{\frac{p_o(1-p_o)}{n(1-p_e)^2}}
+$$
+
+Prevalence is close to 50%, and the two GPs refer at similar rates, so kappa is not distorted by prevalence or bias here. 
+
+| Measure                               | Value                       |
+| ------------------------------------- | --------------------------- |
+| Cohen's κ                             | 0.58 (95% CI 0.42 to 0.74)  |
+| Test of κ = 0                         | z = 5.84, p < 0.001         |
+| McNemar, continuity corrected         | χ² = 0.76, df = 1, p = 0.38 |
+| Exact McNemar (binom.test on 8 vs 13) | p = 0.38                    |
+
+##### McNemar's test
+
+McNemar's test asks whether two paired ratings give a "yes" at different rates. Here that means whether the two GPs refer different proportions of the same patients.
+
+**Why it's needed:** Both GPs rated the same 100 patients, so their decisions aren't independent samples. An ordinary chi-squared test or two-proportion test would be wrong because it ignores the pairing.
+
+**The key idea:** Only the disagreements matter. If neither GP refers more often, each of the 21 disagreements is equally likely to go either way, like a coin flip.
+
+|                     | Rater 2 refers | Rater 2 doesn't |
+| ------------------- | -------------- | --------------- |
+| **Rater 1 refers**  | 39             | **b=8**         |
+| **Rater 1 doesn't** | **c=13**       | 40              |
+
+- Exact: `binom.test(c(8, 13))`, p=0.38
+- Chi-squared approximation: `mcnemar.test(table12)`, $\chi^2=\frac{(|b-c|-1)^2}{b+c}=0.76$, df=1, p=0.38
+
+There's no evidence that one GP refers more often than the other.
+
+#### Agreement with the diagnosis
+
+| Referral vs diagnosis | Rater 1: cancer | Rater 1: no cancer | Rater 2: cancer | Rater 2: no cancer |
+| --------------------- | --------------- | ------------------ | --------------- | ------------------ |
+| Refer                 | 43 (TP)         | 4 (FP)             | 43 (TP)         | 9 (FP)             |
+| No refer              | 4 (FN)          | 49 (TN)            | 4 (FN)          | 44 (TN)            |
+
+| Measure        | Rater 1 (95% CI)       | Rater 2 (95% CI)       |
+| -------------- | ---------------------- | ---------------------- |
+| Sensitivity    | 0.915 (0.796 to 0.976) | 0.915 (0.796 to 0.976) |
+| Specificity    | 0.925 (0.818 to 0.979) | 0.830 (0.702 to 0.919) |
+| PPV            | 0.915 (0.796 to 0.976) | 0.827 (0.697 to 0.918) |
+| NPV            | 0.925 (0.818 to 0.979) | 0.917 (0.800 to 0.977) |
+| Accuracy       | 0.920 (0.848 to 0.965) | 0.870 (0.788 to 0.929) |
+| κ vs diagnosis | 0.84 (0.73 to 0.95)    | 0.74 (0.61 to 0.87)    |
+
+None of the difference is significant.
+
+Sensitivity and specificity can be compared by **paired discordant-pairs test**.
+
+- sensitivity, among 47 cancers, 4 was only caught by rater 1 and 4 only be rater 2, `binom.test(c(4, 4))` gives p=1.00
+- specificity, among 53 non-cancers, 4 was wrongly referred by rater 1 and 9 by rater 2, `binom.test(c(4, 9))` give p=0.27
+
+#### Conclusions
+
+- Errors look independent between GPs rather than driven by patients who are hard to judge.
+- In practice, a second opinion would have caught every error here: referring when either GP refers gives sensitivity 47/47, and referring only when both agree gives specificity 53/53.
+
+#### Limitations
+
+- The **GP differences** (specificity 0.93 vs 0.83) are not significant with 100 patients. Showing a difference of this size would need a larger sample.
+- Cancer prevalence here is 47%, far above primary care. Sensitivity and specificity carry over to the clinic, but PPV would be much lower at real prevalence.
+
+
+
+### Task 2: Cyfra 21-1 as a biomarker of colorectal cancer
+
+==Cyfra 21-1== is a circulating tumour biomarker that looks promising for detecting colorectal cancer. Colleagues built a preliminary statistical model for detecting colorectal cancer that includes Cyfra 21-1 among other variables.
+
+You want to test the ==reliability== of Cyfra 21-1 measurements between two ==chemiluminescence kits== (the emission of light caused by a chemical reaction, usually with very little or no heat) from two different manufacturers, both currently used in healthcare. 
+
+`data_t2.csv` has Cyfra 21-1 measurements (ng/mL) for the two kits.
+
+- Explore methods for analysing the agreement and compare them.
+- Which method suits the data best?
+
+| Kit   | Median (ng/mL) | Range (ng/mL) | SD (ng/mL) |
+| ----- | -------------- | ------------- | ---------- |
+| Kit 1 | 3.18           | 0.47 to 7.38  | 1.65       |
+| Kit 2 | 3.02           | 0.010 to 8.82 | 2.32       |
+
+##### Floor of Kit 2
+
+Twelve Kit 2 results are exactly 0.010 ng/mL, and the next lowest is 0.13. Kit 1 samples reads 0.47 to 3.14 ng/mL (median 1.81) without this problem. So 0.010 looks like a below detection, not a real concentration. Every analysis below is run twice, on all 100 samples and on the 88 with a real Kit 2 value.
+
+
+
+
+##### Bland-Altman
+
+
+| Method                                                | What it answers                                                   | All 100 samples                         | 88 samples (Kit 2 > 0.010)         |
+| ----------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------- | ---------------------------------- |
+| Pearson r (95% CI)                                    | Are the kits linearly associated?                                 | 0.59 (0.44 to 0.70)                     | 0.52 (0.35 to 0.66)                |
+| Spearman ρ                                            | Do the kits rank samples alike?                                   | 0.59                                    | 0.52                               |
+| Paired t-test                                         | Do the kits differ on average?                                    | mean diff 0.02, p = 0.92                | −0.23, p = 0.27                    |
+| Wilcoxon signed-rank                                  | Same question, without assuming normality                         | p = 0.46                                | p = 0.53                           |
+| Bland-Altman bias (95% CI)                            | Average systematic difference                                     | 0.02 (−0.36 to 0.40)                    | −0.23 (−0.62 to 0.18)              |
+| Bland-Altman 95% limits of agreement                  | Range covering 95% of single-sample differences                   | −3.72 to 3.76                           | −3.92 to 3.47                      |
+| Slope of difference on mean                           | Does the bias change with level?                                  | −0.43 (p < 0.001)                       | −0.33 (p = 0.006)                  |
+| Mean absolute difference / RMSE                       | Typical size of a disagreement                                    | 1.49 / 1.90                             | 1.44 / 1.89                        |
+| ICC(A,1), two-way, agreement (95% CI)                 | Share of variance due to real sample differences, penalising bias | 0.55 (0.40 to 0.68)                     | 0.50 (0.33 to 0.64)                |
+| ICC(C,1), two-way, consistency                        | Same, ignoring bias                                               | 0.55 (0.40 to 0.68)                     | 0.50 (0.33 to 0.64)                |
+| Lin's CCC (95% CI)                                    | Closeness to the line y = x                                       | 0.55 (0.41 to 0.67)                     | 0.50 (0.33 to 0.63)                |
+| CCC split: precision r × accuracy Cb                  | Is the loss from scatter or from shift?                           | 0.59 × 0.94                             | 0.52 × 0.96                        |
+| Mixed model (lmer) variances: sample / kit / residual | Where the variation comes from                                    | 2.25 / 0.00 / 1.80 (ICC 0.55)           | 1.78 / 0.01 / 1.77 (ICC 0.50)      |
+| Deming regression: Kit 2 = a + b × Kit 1              | Systematic constant and proportional difference                   | a = −2.55, b = 1.76 (1.28 to 2.25)      | a = −1.95, b = 1.62 (1.07 to 2.16) |
+| Passing-Bablok regression                             | Same, robust to outliers and non-normality                        | a = −1.86, b = 1.53 (1.25 to 1.88)      | a = −1.30, b = 1.39 (1.10 to 1.74) |
+| Cohen's kappa at 3.3 ng/mL                            | Do the kits make the same high/normal call?                       | 74/100 agree, κ = 0.48, McNemar p = 1.0 | not run                            |
+
+
+
+
+
+
+
+### Task 3: Carcinoembryonic antigen (CEA) as a biomarker of colorectal cancer
+
+==Carcinoembryonic antigen (CEA)== has shown great potential as a biomarker for many cancers. It is measured with quantitative ==ELISA== (enzyme-linked immunosorbent assay). `data_t3.csv` has 100 CEA measurements across five different ELISA assays.
+
+- Investigate the agreement of the CEA measurements across the five assays.
+
+### Task 4: Evaluating a model for early detection of colorectal cancer
+
+A ==classification model== for early detection of colorectal cancer was developed from primary care data, then validated on an external, retrospectively collected dataset of 1,000 matched patients with and without a colorectal cancer diagnosis. Data: `data_t4.csv`.
+
+- Examine the data.
+- Analyse the model's performance.
+- What conclusions can you draw?
+- Explore and discuss ways to choose an appropriate ==threshold== value, considering the severity of the disease and the serious consequences of missing real colorectal cancer cases.

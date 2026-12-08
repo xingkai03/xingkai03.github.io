@@ -113,8 +113,11 @@ We are choosing between **periodogram, Welch and multitaper**:
 	- Noise: averaging about 22 nearly independent estimates cuts the variance about 20 times smaller
 	- Resolution: 1/2.56 (~0.4) Hz
 	- Problem: leakage, the Hanning window reduces leakage compared the rectangular window, but it still let some through
-- Multitaper: keep the whole 30s, use K different windows (tapers), then average the K periodograms. The tapers are DPSS (Slepian) sequences, designed to be (a) mutually orthogonal, so each taper gives a nearly independent estimate, and (b) as concentrated in frequency as possible within a band of ±W, so leakage is very low.
-	- (DPSS, NW = 3, K = 5 tapers) averages 5 orthogonal tapered periodograms of the _whole_ epoch: variance ~5× lower with resolution 2W = 0.2 Hz and excellent leakage control.
-- 
+- Multitaper: keep the whole 30s, use K=5 DPSS orthonormal tapers. (NW=3, K=5)
+	- Resolution: 2W=0.2Hz
+	- Variance is 5 times lower.
+	- Leakage is very low.
+
+
 
 1. Also try a **hybrid**: use the whole-recording model to find the predicted sleep period, then apply the in-bed model inside it ±30 min and keep the whole-recording model outside it. This uses only predictions, so it works on the hold-out, and it should get the best of both.
