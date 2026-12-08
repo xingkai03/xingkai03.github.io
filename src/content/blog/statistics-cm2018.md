@@ -4,11 +4,7 @@ description: KTH-CM2018
 pubDate: 2026-11-12
 ---
 
-reference: https://adamsdarwich.github.io/stat4medeng/
-
-This article is for summary and term lookup. It does not contain every detail, but only those I think is important.
-
-==Highlight== for easy-to-forget ==terms==.
+ref: https://adamsdarwich.github.io/stat4medeng/
 
 # 1 Basics
 
@@ -327,9 +323,9 @@ normal, binomial, Poisson, gamma, exponential. They share a known mean–varianc
 
 Linear regression
 
-# 6 Statistics of Agreement
+## 6 Statistics of Agreement
 
-## Multiple Categories and Weighted Kappa
+### Multiple Categories and Weighted Kappa
 
 https://adamsdarwich.github.io/stat4medeng/part_06.html#multiple-categories-and-weighted-kappa
 
