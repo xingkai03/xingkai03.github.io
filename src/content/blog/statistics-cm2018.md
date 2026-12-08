@@ -329,7 +329,40 @@ Linear regression
 
 # 6 Statistics of Agreement
 
-## 
+## Multiple Categories and Weighted Kappa
+
+https://adamsdarwich.github.io/stat4medeng/part_06.html#multiple-categories-and-weighted-kappa
+
+Here is an example:
+
+two radiologists grade the same 100 polyps as Low, Medium or High risk.
+
+|A \ B|Low|Med|High|Total|
+|---|---|---|---|---|
+|Low|30|8|2|40|
+|Med|6|25|4|35|
+|High|2|5|18|25|
+|Total|38|38|24|100|
+
+**Ordinary (unweighted) kappa** treats every disagreement the same. Low vs Medium counts as just as wrong as Low vs High.
+
+- Observed agreement p₀ = (30+25+18)/100 = 0.73
+- Chance agreement pₑ = (40·38 + 35·38 + 25·24)/100² = 0.345
+- κ = (0.73 − 0.345)/(1 − 0.345) = **0.59**
+
+**Weighted kappa** gives partial credit for near misses, because the categories are ordered. With linear weights, an exact match scores 1, one category apart scores 0.5, and two apart scores 0.
+
+- Weighted p₀ = 0.73 + 0.5 × (8+6+4+5)/100 = 0.845
+- Weighted pₑ = 0.345 + 0.5 × (40·38 + 35·38 + 35·24 + 25·38)/100² = 0.577
+- κw = (0.845 − 0.577)/(1 − 0.577) = **0.63**
+
+**How to read it:** κw is higher than κ because most of the disagreements are only one step apart. The 4 Low vs High cases still get no credit. Use weighted kappa only for **ordinal** categories, never for nominal ones such as tumour type. Quadratic weights (1, 0.75, 0) penalise big misses even more.
+
+In R: `irr::kappa2(ratings, weight = "equal")` for linear weights, `"squared"` for quadratic.
+
+## Intraclass Correlation Coefficient (ICC)
+
+https://adamsdarwich.github.io/stat4medeng/part_06.html#the-intraclass-correlation-coefficient
 # R
 
 # Seminar
@@ -706,7 +739,39 @@ Twelve Kit 2 results are exactly 0.010 ng/mL, and the next lowest is 0.13. Kit 1
 
 
 
-##### Bland-Altman
+##### Bland-Altman analysis
+
+To check whether two methods measuring the same thing give the same answer.
+
+- x-axis: mean of two readings
+- y-axis: difference of two readings
+
+Horizontal lines:
+- Bias = average difference, tell whether one kit is systematically higher
+- 95% limits of agreement = bias $\pm$ 1.96 $\times$ SD of the difference
+
+![https://res.cloudinary.com/aiigdmpw/image/upload/v1796739347/0175c6b1-0d40-4fea-8bf8-1b8ec69063a4.png](https://res.cloudinary.com/aiigdmpw/image/upload/v1796739347/0175c6b1-0d40-4fea-8bf8-1b8ec69063a4.png)
+
+#### Intraclass Correlation Coefficient (ICC)
+
+range: 0 to 1, where 1 means perfect agreement
+
+$$
+ICC =\frac{\sigma^2(samples)}{\sigma^2(samples)+\sigma^2(kits)+\sigma^2(errors)}
+$$
+
+It measures the share of the total variation in the difference the comes from the real difference between patients.
+
+A rough guide often used for ICC (Koo & Li 2016) is below 0.5 poor, 0.5 to 0.75 moderate, 0.75 to 0.9 good, and above 0.9 excellent.
+
+
+
+
+#### Lin's concordance correlation coefficient (CCC)
+
+$$
+CCC=\frac{2\cdot Cov(x,y)}{Var(x)+Var(y)+(\bar{x}-\bar{y})^2}
+$$
 
 
 | Method                                                | What it answers                                                   | All 100 samples                         | 88 samples (Kit 2 > 0.010)         |
@@ -730,6 +795,8 @@ Twelve Kit 2 results are exactly 0.010 ng/mL, and the next lowest is 0.13. Kit 1
 
 
 
+
+### Minimal Detectable Change (MDC)
 
 
 
