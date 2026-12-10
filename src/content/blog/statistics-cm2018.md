@@ -359,17 +359,32 @@ In R: `irr::kappa2(ratings, weight = "equal")` for linear weights, `"squared"` f
 
 ### 6.2 Receiver operating characteristic (ROC) Curve
 
-We can compare two ROC curves using **DeLong’s test**
+"We can compare two ROC curves using **DeLong’s test**" this line here is imprecise. DeLong's test compares the overall AUCs of two ROC curves instead the the ROC curve shapes. 2 different ROCs can share the same AUC.
+- Test A rises steeply on the far left (high sensitivity even when false positives are kept very low) but flattens out later. This is great when you need high specificity (e.g., avoiding unnecessary invasive surgeries).  
+- Test B starts slowly on the left but climbs sharply toward the top-right (reaches ~99% sensitivity quickly once you allow moderate false positives). This is great when you need high sensitivity (e.g., initial screening so you don't miss a deadly disease).
 
-It evaluates:  
+DeLong's test evaluates:  
 - $H_0$: $\text{AUC}_A = \text{AUC}_B$ (both tests have the same discrimination)  
 - $H_a$: $\text{AUC}_A \neq \text{AUC}_B$ (one test discriminates better than the other)
 
 Here's the 4 steps:
 1. AUC as a Pairwise Win-Rate (Mann–Whitney U-Statistic)
-dsads
+	AUC is simply the **probability that a randomly chosen diseased patient ($X_i$) receives a higher test score than a randomly chosen healthy patient ($Y_j$).**
+	$$
+	\psi(X_i, Y_j) = \begin{cases} 1 & \text{if } X_i > Y_j \\ 0.5 & \text{if } X_i = Y_j \\ 0 & \text{if } X_i < Y_j \end{cases}
+	$$
+The empirical AUC is the average over all $m \times n$ pairs:
+	$$
+	
+	$$
 2. Accounting for Paired (Correlated) Tests
 3. 
+
+Possible options regarding the problem we mentioned above:
+- Plot the curves
+- Partial AUC (pAUC)
+- Compare at a fixed threshold (McNemar's, exact binomial)
+
 
 ### Intraclass Correlation Coefficient (ICC)
 
