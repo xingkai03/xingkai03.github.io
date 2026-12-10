@@ -6,9 +6,9 @@ pubDate: 2026-11-12
 
 ref: https://adamsdarwich.github.io/stat4medeng/
 
-# 1 Basics
+## Lecture 1 Basics
 
-## 1.1 Introduction
+### 1.1 Introduction
 
 Experiment: a procedure that will produce an outcome
 
@@ -36,7 +36,7 @@ Sample space (S): the totality of outcomes is the sample space.
 
 Event: a collection of sample outcomes. An event can occur if an experimental outcome is a member of an event.
 
-## 1.2 Data types
+### 1.2 Data types
 
 Data
 - Numerical
@@ -50,7 +50,7 @@ Data
 	- Ordinal: Likert scale ratings in psychology
 	- Nominal: gender
 
-## 1.3 Distributions
+### 1.3 Distributions
 
 Notation
 - Discrete: $p_X(k)=P(X=k)$ is the probability mass function (PMF), sometimes write P(k) as shorthand.
@@ -58,7 +58,7 @@ Notation
 
 Lognormal: right-skewed and non-negative, common for biomarkers.
 
-### 1.3.1 Poisson
+#### 1.3.1 Poisson
 
 Definition: it describes the number of events occurring in a fixed interval of time, assuming events occur **independently**, with the same expected number of events per unit of time (if the fixed interval is one unit of time, then the expected number is $\lambda$).
 
@@ -72,7 +72,7 @@ $$
 
 Take logarithmic scale and the math is easy.
 
-### 1.3.2 Gamma
+#### 1.3.2 Gamma
 
 If the events happen randomly at an average rate $\lambda$ (a **Poisson process**), the time until the k-th event follows a gamma distribution.
 
@@ -83,7 +83,7 @@ f(y)=\frac{r^\alpha}{\Gamma(\alpha)}y^{\alpha-1}e^{-ry}
 $$
 
 
-### 1.3.3 Weibull
+#### 1.3.3 Weibull
 
 When fitting, Weibull is sensitive to starting values.
 
@@ -95,7 +95,7 @@ f(x;\lambda, k)=
 \end{cases}
 $$
 
-### 1.3.4 Beta
+#### 1.3.4 Beta
 
 $$
 f(x;\alpha, \beta)=\text{constant} \cdot x^{\alpha-1}(1-x)^{\beta-1}
@@ -105,7 +105,7 @@ $$
 \text{constant}=\frac{\Gamma(\alpha+\beta)}{\Gamma(\alpha)\Gamma(\beta)}=\frac{1}{B(\alpha, \beta)}
 $$
 
-## 1.4 Transformations
+### 1.4 Transformations
 
 Log transformation
 
@@ -118,13 +118,13 @@ y^{(\lambda)} =
 \frac{y^{\lambda}-1}{\lambda}, \lambda \neq 0
 \end{cases}
 $$
-## 1.5 Law and theorem
+### 1.5 Law and theorem
 
 ==Law of large numbers==: as the sample size increases, the sample mean tends to get closer to the true population mean
 
 ==Central limit theorem==: if we repeatedly take sufficiently large samples of **independent and identically distributed** observations from a population with a finite mean and variance, the distribution of the sample means will approach a normal distribution as the sample size increases—even if the original data are not normally distributed.
 
-## 1.6 Sampling from distributions
+### 1.6 Sampling from distributions
 
 Sampling underpins design, sample size estimation and Monte Carlo simulation.
 
@@ -139,7 +139,7 @@ Box-Muller: uniform -> normal
 	2. $Z_2=\sqrt{-2\ln U_1}\cdot \sin(2\pi U_2)$
 3. $Z_1$ and $Z_2$ are two independent standard normal N(0, 1) values. For $N(\mu, \sigma^2)$, use $\mu+\sigma Z$
 
-## 1.7 Hypothesis testing
+### 1.7 Hypothesis testing
 
 P-value: probability of a result at least as extreme, assuming H0
 
@@ -156,7 +156,7 @@ A 95% CI captures the true value in about 95% of repeated samples.
 
 Statistical significance does not imply clinical significance.
 
-## 1.8 Nonparametric statistical tests
+### 1.8 Nonparametric statistical tests
 
 Nonparametric tests are distribution-free but still carry other assumptions. Classical methods use **signs or ranks**. Modern ones are **permutation tests and bootstrapping**.
 
@@ -174,9 +174,9 @@ Permutation test: `perm`
 
 Bootstrapping: resample with replacement to get CIs
 
-# 2 Linear regression
+## 2 Linear regression
 
-## 2.1
+### 2.1
 
 ==Covariance==
 
@@ -193,7 +193,7 @@ Assumptions of Linear Regression:
 
 
 
-# 3 Generalised Linear Model (GLM)
+## 3 Generalised Linear Model (GLM)
 
 A simple linear model assumes the outcome follows a normal distribution, given x:
 
@@ -214,7 +214,7 @@ the model does **not** assume that Y itself, or x, is normally distributed overa
 There are different families of distribution. In one family, the distributions share a common mathematical form. Here we are only talking about 
 The whole idea is to link 
 
-## 3.1 Link between exponential family
+### 3.1 Link between exponential family
 
 ==Exponential family== (normal, binomial, Poisson, gamma, exponential): a set of **distributions** whose probability formula can all be rewritten in ==one common shape==:
 
@@ -222,7 +222,7 @@ $$
 f(y)=\exp[\frac{y\cdot \theta − b(\theta)}{\phi} + c(y, \phi)]
 $$
 
-### 3.1.1 Parameters
+#### 3.1.1 Parameters
 
 $$
 \text{Normal:}
@@ -279,12 +279,12 @@ Think of $\phi$ as a volume knob for the spread.
 
 $c(y, \phi)$ is the leftover bit that doesn't involve $\theta$, it doesn't matter for fitting
 
-### 3.1.2 Canonical link
+#### 3.1.2 Canonical link
 
 ==Canonical link==: link that sets the linear predictor equal to the distribution's natural parameter: $\eta = \theta$
 
 
-### 3.1.3 Analysis
+#### 3.1.3 Analysis
 
 Normal: $c=-\frac{y^2}{2\sigma^2}-\frac{1}{2}\ln(2\pi\sigma^2)$, which has no $\mu$, so it can be ignored in the fitting.
 
@@ -318,14 +318,14 @@ Everything that matters (mean, variance) stay the same (easy to verify).
 
 normal, binomial, Poisson, gamma, exponential. They share a known mean–variance relationship, which allows one common framework.
 
-# 4
-## 4.1 Mixed-Effect Modelling
+## 4
+### 4.1 Mixed-Effect Modelling
 
 Linear regression
 
-## 6 Statistics of Agreement
+## Lecture 6 Statistics of Agreement
 
-### Multiple Categories and Weighted Kappa
+### 6.1 Multiple Categories and Weighted Kappa
 
 https://adamsdarwich.github.io/stat4medeng/part_06.html#multiple-categories-and-weighted-kappa
 
@@ -356,267 +356,10 @@ two radiologists grade the same 100 polyps as Low, Medium or High risk.
 
 In R: `irr::kappa2(ratings, weight = "equal")` for linear weights, `"squared"` for quadratic.
 
-## Intraclass Correlation Coefficient (ICC)
+### Intraclass Correlation Coefficient (ICC)
 
 https://adamsdarwich.github.io/stat4medeng/part_06.html#the-intraclass-correlation-coefficient
-# R
 
-# Seminar
-
-## 
-
-## General Instructions (all seminars)
-
-- Submit written solutions to all tasks before the deadline (pdf on Canvas, ideally with the most important parts of the code).
-- Prepare an oral presentation of the solution for each task, about ==15 minutes==, leaving time for questions and discussion. At the seminar the teacher picks a group member at random to present.
-- Every group member should take part in the statistical decisions on all tasks and be able to defend the solutions.
-- Expected workload: about ==15 hours per person== per seminar.
-- The course book and lectures are not the only sources. Look in the research/educational literature and online for statistics and R methods, and try methods not covered in the book or lectures.
-
-## Seminar 1: Human Prion Disease
-
-Due: Sun 20 Sep 2026, 23:59
-
-### Background: Human Prion Disease
-
-Human prion diseases are a group of potentially transmissible diseases. The host protein misfolds into an abnormal, pathogenic protein rich in ==$\beta$-pleated sheets==, which aggregates in the brain and causes neurological damage. They are rare (an estimated 1-2 deaths per million per year, with a similar incidence), but the outcome is severe: progressive and fatal neurodegeneration.
-
-Prion diseases such as ==Creutzfeldt-Jakob disease (CJD)== were first recognised in the 1920s, but the protein folding hypothesis was only proposed in the 1980s. After the widely publicised mad cow disease outbreak in the 1990s (which led to human CJD cases), the World Health Organization (WHO) set up a global surveillance programme. This drove research into better diagnosis and new medicines. Still, these diseases are thought to be underdiagnosed, have increased over the past decades, and have no existing treatment.
-
-Prion disease is thought to depend on the presence of cellular prion protein. In mice, completely removing the ==*Prnp* gene== gives resistance to prion disease. This led to a candidate human therapy based on ==small interfering RNA (siRNA)==: molecules that cut up the RNA encoding the prion protein.
-
-> Figure: the prion pathogenic cascade targeted by the candidate drug. Source: Dimopoulos et al. 2026, https://www.sciencedirect.com/science/article/pii/S0306452226003696
-
-A small biotech startup is developing the siRNA candidate drug, currently at the ==preclinical animal testing== stage. You and your team support the researchers with the data analysis.
-
-### Task 1: Investigating Prion Disease Biomarkers
-
-Researchers are investigating potential biomarkers of human prion disease, measured in a cohort of prion disease patients and matched healthy controls (N study participants = 40). Biomarkers, both indicative of neurodegeneration:
-
-- Plasma ==neurofilament light chain (NfL)==, unit: [pg/mL]
-- Plasma tau [pg/mL]
-
-Data: `T1_data.csv`, also with participant id (`ID`) and `Group` (Healthy, Disease).
-
-- Explore the dataset visually and with appropriate statistical analyses.
-- What conclusions can you draw?
-- Describe your statistical approach. Discuss its strengths and weaknesses in the context of ==confirmatory vs exploratory data analysis==.
-
-### Task 2: Clinical Study
-
-In preclinical studies in mouse and sheep models of prion disease, the siRNA candidate showed promising results. It slows the accumulation of misfolded prion protein, giving less neurological damage and lower expression of neural damage biomarkers. After three months of treatment, animals showed stabilised or lowered NfL compared with untreated disease.
-
-A ==parallel design== clinical study will be run in two matched groups of prion disease patients: one on the experimental treatment, one treatment control group. NfL is measured three months after treatment.
-
-- Suggest the number of study participants needed to detect a ==20% reduction in the geometric mean of NfL==, based on the NfL variability seen in the Task 1 dataset.
-- Develop a statistical data analysis plan.
-- Comment on the feasibility and timeline of the design, assuming:
-	- a single centre study recruiting in a region of 10 million inhabitants
-	- an estimated incidence of 1-2 cases per million per year
-	- 20-80% of human prion disease patients meet the inclusion criteria
-- Extract data at your suggested sample size with `hpd_trial_data(nsamplesize_per_arm)` from the library `CM2018rpackage` (you may need to reinstall the course package, see below).
-- Run the analysis according to your plan. What conclusions can be drawn? Investigate and comment on what could happen if the study were replicated.
-- Comment on this approach and contrast it with the approach in Task 1.
-
-Installing the CM2018 R package:
-
-```r
-install.packages("devtools")
-library(devtools)
-install_github("adamdarwichkth/CM2018rpackage")
-library(CM2018rpackage)
-```
-
-### Task 3: The Dose Finding Study
-
-Given the promising results and favourable safety profile, a rudimentary ==multi-centre dose finding study== was run. NfL was measured in human prion disease patients across four arms: control, and experimental treatment at low, medium and high dose. 120 patients in total (30 per arm).
-
-- Define a research question and propose an analysis for ==multiple comparisons==.
-- Run the analysis on `T3_data.csv`.
-- Visualise the data, interpret and comment on the results.
-
-### Task 4: Clinical Outcomes
-
-The NfL data from the dose finding study looked potentially promising, but the primary clinical outcomes for this indication are survival time and functional ability. Researchers therefore also collected the ==Medical Research Council (MRC) Prion Disease Rating Scale (PDRS)==. Data: `T4_data.csv`.
-
-- Explore and present ways of visualising the questionnaire data across the four study arms.
-- Develop visualisations of the PDRS results given the biomarker data in Task 3.
-
-### References & Sources of Inspiration
-
-- Altuna M et al. Role of biomarkers for the diagnosis of prion diseases: a review. Medicina 2022 58(4):473. doi: https://doi.org/10.3390/medicina58040473
-- Colarossi J. Clinical trial of a prion disease drug candidate begins enrolling participants. Broad Institute April 2026 (Accessed: 2026-09-01) url: https://www.broadinstitute.org/news/clinical-trial-prion-disease-drug-candidate-begins-enrolling-participants
-- Dimopoulos D et al. Current genetic approaches for the treatment of prion diseases. Neuroscience 2026 610:136-146. doi: https://doi.org/10.1016/j.neuroscience.2026.06.004
-- Gao L-P et al. Updated global epidemiology atlas of human prion disease. Front Public Health 2024 13(12):1411489. doi: https://doi.org/10.3389/fpubh.2024.1411489
-- Thompson AGB et al. The Medical Research Council Prion Disease Rating Scale: a new outcome measure for prion disease therapeutic trials developed and validated using systematic observational studies. Brain 136(4):1116-1127. doi: https://doi.org/10.1093/brain/awt048
-
-## Seminar 2: Targeting the Gut-Brain Axis for Therapeutics
-
-Due: Sun 1 Nov 2026, 23:59
-
-### Background: The Gut-Brain Axis
-
-The two-way signalling between the gastrointestinal (GI) tract and the brain (the ==gut-brain axis==) has attracted a lot of interest in recent decades. GI hormones (and gut microbiota) are now believed to play an important role in regulating digestion, appetite, metabolism, the immune system, neurological function and much more. This research has produced novel therapies for ==Type II Diabetes Mellitus (T2DM)==, metabolic disease and obesity, and several novel compounds exploiting these mechanisms are under investigation.
-
-> Figure 1: The Microbiota Gut-Brain Axis. Source: Loh et al. 2024, https://www.nature.com/articles/s41392-024-01743-1
-
-You lead the statistical analysis and data modelling at a research institution investigating GI hormone levels and their impact on ==gastric motility== and weight management. The institution's end goal is novel candidate compounds for weight maintenance as a treatment for T2DM.
-
-### Task 1: DiGeHormone - Investigating Factors Influencing Gastric Emptying in Type II Diabetes Mellitus
-
-A large cross-sectional study, ==DiGeHormone== (the digestive hormones study), was carried out in people with T2DM. It aims to investigate the association between a set of endogenous GI hormones, T2DM disease factors and ==gastric emptying (GE)==.
-
-The dataset `Data_T1.csv` has basic demographics, T2DM related factors and GI biomarkers for 560 individuals with a T2DM diagnosis. Variables are in Table 1.
-
-- Explore the dataset with summary statistics and visualisations.
-- Model the data to assess the impact of biomarkers on GE half-life ($t_{1/2}$).
-- Examine the model output(s), diagnose and assess model performance.
-- Explore the behaviour of the model.
-- What conclusions can you draw?
-
-Table 1
-
-| Variable | Unit |
-| --- | --- |
-| GE: gastric emptying half-life ($t_{1/2}$) | minutes |
-| Sex | 0: female, 1: male |
-| Age | years |
-| BW: body weight | kg |
-| BMI: body mass index | kg/m2 |
-| Glucose, fasting | mmol/L |
-| Insulin, fasting | mU/L |
-| HbA1c: haemoglobin A1c | % |
-| Matsuda Index | n/a |
-| HOMA-B: homeostasis model assessment of Beta-cell function | n/a |
-| Diabetes complications | 0: none reported, 1: yes, reported. |
-| Metformin | 0: no metformin, 1: metformin prescription. |
-| Gastrin | pg/mL |
-| CCK: cholecystokinin | pmol/L |
-| Total Ghrelin | pg/mL |
-| Amylin, fasting | pmol/L |
-| Glucagon | pmol/L |
-| GLP-1: glucagon-like peptide 1 | pmol/L |
-| PYY: peptide YY | ng/L |
-| CRP: C-reactive protein | mg/L |
-| IL-6: interleukin-6 | pg/mL |
-| Calcprotectin, fecal | ug/g |
-| I-FABP: intestinal fatty acid-binding protein | pg/mL |
-| Leptin | ng/mL |
-
-### Task 2: The Time Dynamics of Fasted vs. Fed Gastric Emptying in Rat
-
-Biomedical engineers studied gastric retention over time in rats, to better understand the DiGeHormone findings and upcoming studies. GE time dynamics were measured with ==scintigraphy==, a nuclear medicine imaging technique regarded as the gold standard for measuring GE.
-
-Two experiments:
-
-1. Fasted state: scintigraphy of the stomach after radio-labelled water.
-2. Fed state: scintigraphy of the stomach after a radio-labelled high-calorie, high-fat meal.
-
-#### 2A: Scintigraphy
-
-`Data_T2A.csv` has three variables: time [minutes], and volume of gastric content over time for the fasted state (`GE_fasted`) and fed state (`GE_fed`).
-
-- Model fasted gastric emptying (`GE_fasted`) to find the rate and half-life of gastric emptying.
-- Model the fed state gastric emptying profile.
-- Larger studies usually rely on ==secondary parameters== (such as half-life) rather than the time-dynamic profiles.
-	- For the fed state profile, how informative is half-life about the time dynamics?
-	- Can you propose alternative secondary parameters?
-
-#### 2B: 13C-octanoic acid breath test as a surrogate of gastric emptying
-
-Researchers explored whether GE $t_{1/2}$ can be measured with the ==$^{13}$C-octanoic acid breath test==, a less invasive, ==surrogate measurement== of GE, which makes experiments more ethical and cheaper. `Data_T2B.csv` has simultaneous GE $t_{1/2}$ measurements in rats by scintigraphy (`GE_ref`; unit: minutes) and by the breath test (`GE_exp`; unit: minutes).
-
-- Explore the dataset and model the relationship between the two methods of measuring GE.
-- Using simulations or predictions, comment on study design implications of using the breath test instead of scintigraphy.
-
-### Task 3: Dose-Response Curve in Rats
-
-The institute's organic chemists developed a series of analogous ==GLP-1 receptor agonists==. After initial screening, ==DiGeMon-123== looks the most promising at delaying gastric emptying. Hypothesis: gastric retention gives higher satiety, which promotes weight loss or maintenance and improves metabolic disease biomarkers.
-
-Preclinical pharmacologists studied DiGeMon-123's effect on gastric retention at 30 minutes in ==Zucker rats== (an animal model of obesity), at a low, medium and high dose (5, 10 and 20 mg). Gastric retention is the percentage of gastric content retained [%] at 30 minutes. Data: `Data_T3.csv` (one row per rat).
-
-- From the dose-response data, predict the dose needed for 50% retention of gastric content at 30 minutes.
-- Predict the dose that gives 80% gastric retention at 30 minutes.
-
-Only continue after you have made and documented your model predictions. (The aim of the course is the learning journey and reasoning, not perfect models.)
-
-- New study data is available for 50, 100 and 150 mg (`Data_T3B.csv`). Compare your predictions with the data.
-- If needed, suggest how to refine your model, and update it.
-- Considering only the pharmacological effect (gastric retention at 30 minutes) while keeping exposure as low as possible (lowest possible dose), which dose would you suggest for a follow-up experiment?
-
-### Task 4: The Follow-up Study of DiGeMon-123 in Rats
-
-The researchers ran a follow-up parallel study in obese Zucker rats, repeatedly given DiGeMon-123 according to your recommendations, and recorded their ==Lee index== (a measure of obesity in rats).
-
-`Data_T4.csv` has treatment (`TRT` - 0: control, 1: treated with DiGeMon-123), `Time` (treatment time in weeks) and `LeeIdx` (Lee Index).
-
-- Model the data to investigate whether the GLP-1 receptor agonist affects the Lee index.
-- Present and discuss your findings.
-
-## Seminar 3: Small Cell Lung Cancer
-
-Due: Sun 15 Nov 2026, 23:59
-
-### Background: Small Cell Lung Cancer
-
-==Small cell lung cancer== is one of the deadliest cancers, with far fewer modern treatment options than non-small cell lung cancer, so efforts to discover new treatments are needed. You are part of an EU-funded research consortium studying the epidemiology of small cell lung cancer and investigating ==drug repurposing== of existing cancer treatments for it.
-
-### Task 1: The EUxThorax Cohort Study
-
-A large cross-sectional study, ==EUxThorax==, studied the incidence of small cell lung cancer in five metropolitan regions across Europe, each with a population sample of about 2 million inhabitants.
-
-`Data_T1.csv` variables:
-
-| Variable | Description |
-| --- | --- |
-| NewCases | Number of new cases of small cell lung cancer over one year. |
-| Npopulation | Population number of the subgroup (region-sex-age strata). |
-| Region | 5 levels: regions 1 to 5. |
-| AgeGroup | 3 levels: 20-39 years, 40-59 years, 60-79 years. |
-| Sex | 2 levels: male, female |
-| CLIstd | Standardised composite lifestyle index (CLI): accounting for e.g., physical activity, diet, sleep, stress management, alcohol consumption, etc. |
-| SmokingPrevalence | [fraction smokers] |
-| BMImedian | Body Mass Index, median [kg/m2] |
-
-- Explore the dataset.
-- Develop a model of the trends in new small cell lung cancer cases across the recorded population variables.
-- Analyse the model outputs and examine model performance.
-
-### Task 2: Tumour Models in Mice for Studying Treatment Effect
-
-Organic chemists and drug metabolism-pharmacokinetic researchers have identified an experimental small cell lung cancer treatment, provisionally named ==ATCL01X==. Preclinical data suggest it is mainly ==renally cleared== (eliminated through the kidneys), so few interactions with other treatments are expected and it could be easier to manage.
-
-A parallel design preclinical ==pharmacodynamic (PD)== study (PD: the study of drug effect over time) of ATCL01X was carried out in mice with induced tumours and in ==xenograft mice== with human cancer, two different mouse disease models of cancer used in pharmaceutical research.
-
-`Data_T2.csv` columns: `ID`: subject id; `Time`: time from start of study [days]; `DV`: tumour volume [mm3]; `Treatment`: treatment group = 1, control = 0; `Model`: 0 = mice with induced tumours, 1 = xenograft mice.
-
-Study the effect of the experimental treatment on tumour growth:
-
-- Explore the data visually.
-- Propose and develop a statistical model for the treatment effects across the two mouse models.
-- Analyse the model results.
-- Make predictions to explore the impact of treatment and disease model.
-- Comment on the model's ability to predict within and beyond the range of the data (==interpolation and extrapolation==).
-
-### Task 3: Treatment Effect in Late-Stage Small Cell Lung Cancer Patients
-
-After promising preclinical results, a clinical study in late-stage small cell lung cancer patients evaluated ATCL01X against the gold-standard treatment. Data: `Data_T3.csv`, with variables:
-
-`ID`: patient ID; `TreatmentGroup`: Treatment/Control; `Age` [yrs]; `Sex`: Male/Female; `ECOG_PS`: ==ECOG Performance Status==; `GFR`: ==glomerular filtration rate== [mL/min/1.73m2]; `Time`: time of event [weeks]; `Event`: 1: deceased, 0: survived.
-
-- Analyse the data visually.
-- Choose a modelling approach to estimate the treatment effect.
-- Analyse the data.
-- Interpret and discuss how the different variables affect treatment response.
-
-### Task 4: Adverse Effects following Treatment
-
-Extra adverse effect data is available for the Task 3 treatment group. `Data_T4.csv` has IDs from the same treatment group and reported cases of ==neutropaenia== (a potentially serious adverse effect linked to the experimental treatment).
-
-- Combine the Task 3 and Task 4 datasets.
-- Analyse the factors associated with neutropaenia.
-- Interpret the results and reason about possible causes of your findings.
-- What extra information would you like to collect? How would you design a follow-up study?
 
 ## Seminar 4: Colorectal Cancer
 
@@ -811,3 +554,242 @@ A ==classification model== for early detection of colorectal cancer was develope
 - Analyse the model's performance.
 - What conclusions can you draw?
 - Explore and discuss ways to choose an appropriate ==threshold== value, considering the severity of the disease and the serious consequences of missing real colorectal cancer cases.
+
+
+
+## Seminar 1: Human Prion Disease
+
+Due: Sun 20 Sep 2026, 23:59
+
+### Background: Human Prion Disease
+
+Human prion diseases are a group of potentially transmissible diseases. The host protein misfolds into an abnormal, pathogenic protein rich in ==$\beta$-pleated sheets==, which aggregates in the brain and causes neurological damage. They are rare (an estimated 1-2 deaths per million per year, with a similar incidence), but the outcome is severe: progressive and fatal neurodegeneration.
+
+Prion diseases such as ==Creutzfeldt-Jakob disease (CJD)== were first recognised in the 1920s, but the protein folding hypothesis was only proposed in the 1980s. After the widely publicised mad cow disease outbreak in the 1990s (which led to human CJD cases), the World Health Organization (WHO) set up a global surveillance programme. This drove research into better diagnosis and new medicines. Still, these diseases are thought to be underdiagnosed, have increased over the past decades, and have no existing treatment.
+
+Prion disease is thought to depend on the presence of cellular prion protein. In mice, completely removing the ==*Prnp* gene== gives resistance to prion disease. This led to a candidate human therapy based on ==small interfering RNA (siRNA)==: molecules that cut up the RNA encoding the prion protein.
+
+> Figure: the prion pathogenic cascade targeted by the candidate drug. Source: Dimopoulos et al. 2026, https://www.sciencedirect.com/science/article/pii/S0306452226003696
+
+A small biotech startup is developing the siRNA candidate drug, currently at the ==preclinical animal testing== stage. You and your team support the researchers with the data analysis.
+
+### Task 1: Investigating Prion Disease Biomarkers
+
+Researchers are investigating potential biomarkers of human prion disease, measured in a cohort of prion disease patients and matched healthy controls (N study participants = 40). Biomarkers, both indicative of neurodegeneration:
+
+- Plasma ==neurofilament light chain (NfL)==, unit: [pg/mL]
+- Plasma tau [pg/mL]
+
+Data: `T1_data.csv`, also with participant id (`ID`) and `Group` (Healthy, Disease).
+
+- Explore the dataset visually and with appropriate statistical analyses.
+- What conclusions can you draw?
+- Describe your statistical approach. Discuss its strengths and weaknesses in the context of ==confirmatory vs exploratory data analysis==.
+
+### Task 2: Clinical Study
+
+In preclinical studies in mouse and sheep models of prion disease, the siRNA candidate showed promising results. It slows the accumulation of misfolded prion protein, giving less neurological damage and lower expression of neural damage biomarkers. After three months of treatment, animals showed stabilised or lowered NfL compared with untreated disease.
+
+A ==parallel design== clinical study will be run in two matched groups of prion disease patients: one on the experimental treatment, one treatment control group. NfL is measured three months after treatment.
+
+- Suggest the number of study participants needed to detect a ==20% reduction in the geometric mean of NfL==, based on the NfL variability seen in the Task 1 dataset.
+- Develop a statistical data analysis plan.
+- Comment on the feasibility and timeline of the design, assuming:
+	- a single centre study recruiting in a region of 10 million inhabitants
+	- an estimated incidence of 1-2 cases per million per year
+	- 20-80% of human prion disease patients meet the inclusion criteria
+- Extract data at your suggested sample size with `hpd_trial_data(nsamplesize_per_arm)` from the library `CM2018rpackage` (you may need to reinstall the course package, see below).
+- Run the analysis according to your plan. What conclusions can be drawn? Investigate and comment on what could happen if the study were replicated.
+- Comment on this approach and contrast it with the approach in Task 1.
+
+Installing the CM2018 R package:
+
+```r
+install.packages("devtools")
+library(devtools)
+install_github("adamdarwichkth/CM2018rpackage")
+library(CM2018rpackage)
+```
+
+### Task 3: The Dose Finding Study
+
+Given the promising results and favourable safety profile, a rudimentary ==multi-centre dose finding study== was run. NfL was measured in human prion disease patients across four arms: control, and experimental treatment at low, medium and high dose. 120 patients in total (30 per arm).
+
+- Define a research question and propose an analysis for ==multiple comparisons==.
+- Run the analysis on `T3_data.csv`.
+- Visualise the data, interpret and comment on the results.
+
+### Task 4: Clinical Outcomes
+
+The NfL data from the dose finding study looked potentially promising, but the primary clinical outcomes for this indication are survival time and functional ability. Researchers therefore also collected the ==Medical Research Council (MRC) Prion Disease Rating Scale (PDRS)==. Data: `T4_data.csv`.
+
+- Explore and present ways of visualising the questionnaire data across the four study arms.
+- Develop visualisations of the PDRS results given the biomarker data in Task 3.
+
+## Seminar 2: Targeting the Gut-Brain Axis for Therapeutics
+
+Due: Sun 1 Nov 2026, 23:59
+
+### Background: The Gut-Brain Axis
+
+The two-way signalling between the gastrointestinal (GI) tract and the brain (the ==gut-brain axis==) has attracted a lot of interest in recent decades. GI hormones (and gut microbiota) are now believed to play an important role in regulating digestion, appetite, metabolism, the immune system, neurological function and much more. This research has produced novel therapies for ==Type II Diabetes Mellitus (T2DM)==, metabolic disease and obesity, and several novel compounds exploiting these mechanisms are under investigation.
+
+> Figure 1: The Microbiota Gut-Brain Axis. Source: Loh et al. 2024, https://www.nature.com/articles/s41392-024-01743-1
+
+You lead the statistical analysis and data modelling at a research institution investigating GI hormone levels and their impact on ==gastric motility== and weight management. The institution's end goal is novel candidate compounds for weight maintenance as a treatment for T2DM.
+
+### Task 1: DiGeHormone - Investigating Factors Influencing Gastric Emptying in Type II Diabetes Mellitus
+
+A large cross-sectional study, ==DiGeHormone== (the digestive hormones study), was carried out in people with T2DM. It aims to investigate the association between a set of endogenous GI hormones, T2DM disease factors and ==gastric emptying (GE)==.
+
+The dataset `Data_T1.csv` has basic demographics, T2DM related factors and GI biomarkers for 560 individuals with a T2DM diagnosis. Variables are in Table 1.
+
+- Explore the dataset with summary statistics and visualisations.
+- Model the data to assess the impact of biomarkers on GE half-life ($t_{1/2}$).
+- Examine the model output(s), diagnose and assess model performance.
+- Explore the behaviour of the model.
+- What conclusions can you draw?
+
+Table 1
+
+| Variable | Unit |
+| --- | --- |
+| GE: gastric emptying half-life ($t_{1/2}$) | minutes |
+| Sex | 0: female, 1: male |
+| Age | years |
+| BW: body weight | kg |
+| BMI: body mass index | kg/m2 |
+| Glucose, fasting | mmol/L |
+| Insulin, fasting | mU/L |
+| HbA1c: haemoglobin A1c | % |
+| Matsuda Index | n/a |
+| HOMA-B: homeostasis model assessment of Beta-cell function | n/a |
+| Diabetes complications | 0: none reported, 1: yes, reported. |
+| Metformin | 0: no metformin, 1: metformin prescription. |
+| Gastrin | pg/mL |
+| CCK: cholecystokinin | pmol/L |
+| Total Ghrelin | pg/mL |
+| Amylin, fasting | pmol/L |
+| Glucagon | pmol/L |
+| GLP-1: glucagon-like peptide 1 | pmol/L |
+| PYY: peptide YY | ng/L |
+| CRP: C-reactive protein | mg/L |
+| IL-6: interleukin-6 | pg/mL |
+| Calcprotectin, fecal | ug/g |
+| I-FABP: intestinal fatty acid-binding protein | pg/mL |
+| Leptin | ng/mL |
+
+### Task 2: The Time Dynamics of Fasted vs. Fed Gastric Emptying in Rat
+
+Biomedical engineers studied gastric retention over time in rats, to better understand the DiGeHormone findings and upcoming studies. GE time dynamics were measured with ==scintigraphy==, a nuclear medicine imaging technique regarded as the gold standard for measuring GE.
+
+Two experiments:
+
+1. Fasted state: scintigraphy of the stomach after radio-labelled water.
+2. Fed state: scintigraphy of the stomach after a radio-labelled high-calorie, high-fat meal.
+
+#### 2A: Scintigraphy
+
+`Data_T2A.csv` has three variables: time [minutes], and volume of gastric content over time for the fasted state (`GE_fasted`) and fed state (`GE_fed`).
+
+- Model fasted gastric emptying (`GE_fasted`) to find the rate and half-life of gastric emptying.
+- Model the fed state gastric emptying profile.
+- Larger studies usually rely on ==secondary parameters== (such as half-life) rather than the time-dynamic profiles.
+	- For the fed state profile, how informative is half-life about the time dynamics?
+	- Can you propose alternative secondary parameters?
+
+#### 2B: 13C-octanoic acid breath test as a surrogate of gastric emptying
+
+Researchers explored whether GE $t_{1/2}$ can be measured with the ==$^{13}$C-octanoic acid breath test==, a less invasive, ==surrogate measurement== of GE, which makes experiments more ethical and cheaper. `Data_T2B.csv` has simultaneous GE $t_{1/2}$ measurements in rats by scintigraphy (`GE_ref`; unit: minutes) and by the breath test (`GE_exp`; unit: minutes).
+
+- Explore the dataset and model the relationship between the two methods of measuring GE.
+- Using simulations or predictions, comment on study design implications of using the breath test instead of scintigraphy.
+
+### Task 3: Dose-Response Curve in Rats
+
+The institute's organic chemists developed a series of analogous ==GLP-1 receptor agonists==. After initial screening, ==DiGeMon-123== looks the most promising at delaying gastric emptying. Hypothesis: gastric retention gives higher satiety, which promotes weight loss or maintenance and improves metabolic disease biomarkers.
+
+Preclinical pharmacologists studied DiGeMon-123's effect on gastric retention at 30 minutes in ==Zucker rats== (an animal model of obesity), at a low, medium and high dose (5, 10 and 20 mg). Gastric retention is the percentage of gastric content retained [%] at 30 minutes. Data: `Data_T3.csv` (one row per rat).
+
+- From the dose-response data, predict the dose needed for 50% retention of gastric content at 30 minutes.
+- Predict the dose that gives 80% gastric retention at 30 minutes.
+
+Only continue after you have made and documented your model predictions. (The aim of the course is the learning journey and reasoning, not perfect models.)
+
+- New study data is available for 50, 100 and 150 mg (`Data_T3B.csv`). Compare your predictions with the data.
+- If needed, suggest how to refine your model, and update it.
+- Considering only the pharmacological effect (gastric retention at 30 minutes) while keeping exposure as low as possible (lowest possible dose), which dose would you suggest for a follow-up experiment?
+
+### Task 4: The Follow-up Study of DiGeMon-123 in Rats
+
+The researchers ran a follow-up parallel study in obese Zucker rats, repeatedly given DiGeMon-123 according to your recommendations, and recorded their ==Lee index== (a measure of obesity in rats).
+
+`Data_T4.csv` has treatment (`TRT` - 0: control, 1: treated with DiGeMon-123), `Time` (treatment time in weeks) and `LeeIdx` (Lee Index).
+
+- Model the data to investigate whether the GLP-1 receptor agonist affects the Lee index.
+- Present and discuss your findings.
+
+## Seminar 3: Small Cell Lung Cancer
+
+Due: Sun 15 Nov 2026, 23:59
+
+### Background: Small Cell Lung Cancer
+
+==Small cell lung cancer== is one of the deadliest cancers, with far fewer modern treatment options than non-small cell lung cancer, so efforts to discover new treatments are needed. You are part of an EU-funded research consortium studying the epidemiology of small cell lung cancer and investigating ==drug repurposing== of existing cancer treatments for it.
+
+### Task 1: The EUxThorax Cohort Study
+
+A large cross-sectional study, ==EUxThorax==, studied the incidence of small cell lung cancer in five metropolitan regions across Europe, each with a population sample of about 2 million inhabitants.
+
+`Data_T1.csv` variables:
+
+| Variable | Description |
+| --- | --- |
+| NewCases | Number of new cases of small cell lung cancer over one year. |
+| Npopulation | Population number of the subgroup (region-sex-age strata). |
+| Region | 5 levels: regions 1 to 5. |
+| AgeGroup | 3 levels: 20-39 years, 40-59 years, 60-79 years. |
+| Sex | 2 levels: male, female |
+| CLIstd | Standardised composite lifestyle index (CLI): accounting for e.g., physical activity, diet, sleep, stress management, alcohol consumption, etc. |
+| SmokingPrevalence | [fraction smokers] |
+| BMImedian | Body Mass Index, median [kg/m2] |
+
+- Explore the dataset.
+- Develop a model of the trends in new small cell lung cancer cases across the recorded population variables.
+- Analyse the model outputs and examine model performance.
+
+### Task 2: Tumour Models in Mice for Studying Treatment Effect
+
+Organic chemists and drug metabolism-pharmacokinetic researchers have identified an experimental small cell lung cancer treatment, provisionally named ==ATCL01X==. Preclinical data suggest it is mainly ==renally cleared== (eliminated through the kidneys), so few interactions with other treatments are expected and it could be easier to manage.
+
+A parallel design preclinical ==pharmacodynamic (PD)== study (PD: the study of drug effect over time) of ATCL01X was carried out in mice with induced tumours and in ==xenograft mice== with human cancer, two different mouse disease models of cancer used in pharmaceutical research.
+
+`Data_T2.csv` columns: `ID`: subject id; `Time`: time from start of study [days]; `DV`: tumour volume [mm3]; `Treatment`: treatment group = 1, control = 0; `Model`: 0 = mice with induced tumours, 1 = xenograft mice.
+
+Study the effect of the experimental treatment on tumour growth:
+
+- Explore the data visually.
+- Propose and develop a statistical model for the treatment effects across the two mouse models.
+- Analyse the model results.
+- Make predictions to explore the impact of treatment and disease model.
+- Comment on the model's ability to predict within and beyond the range of the data (==interpolation and extrapolation==).
+
+### Task 3: Treatment Effect in Late-Stage Small Cell Lung Cancer Patients
+
+After promising preclinical results, a clinical study in late-stage small cell lung cancer patients evaluated ATCL01X against the gold-standard treatment. Data: `Data_T3.csv`, with variables:
+
+`ID`: patient ID; `TreatmentGroup`: Treatment/Control; `Age` [yrs]; `Sex`: Male/Female; `ECOG_PS`: ==ECOG Performance Status==; `GFR`: ==glomerular filtration rate== [mL/min/1.73m2]; `Time`: time of event [weeks]; `Event`: 1: deceased, 0: survived.
+
+- Analyse the data visually.
+- Choose a modelling approach to estimate the treatment effect.
+- Analyse the data.
+- Interpret and discuss how the different variables affect treatment response.
+
+### Task 4: Adverse Effects following Treatment
+
+Extra adverse effect data is available for the Task 3 treatment group. `Data_T4.csv` has IDs from the same treatment group and reported cases of ==neutropaenia== (a potentially serious adverse effect linked to the experimental treatment).
+
+- Combine the Task 3 and Task 4 datasets.
+- Analyse the factors associated with neutropaenia.
+- Interpret the results and reason about possible causes of your findings.
+- What extra information would you like to collect? How would you design a follow-up study?
