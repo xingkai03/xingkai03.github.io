@@ -356,6 +356,21 @@ two radiologists grade the same 100 polyps as Low, Medium or High risk.
 
 In R: `irr::kappa2(ratings, weight = "equal")` for linear weights, `"squared"` for quadratic.
 
+
+### 6.2 Receiver operating characteristic (ROC) Curve
+
+We can compare two ROC curves using **DeLong’s test**
+
+It evaluates:  
+- $H_0$: $\text{AUC}_A = \text{AUC}_B$ (both tests have the same discrimination)  
+- $H_a$: $\text{AUC}_A \neq \text{AUC}_B$ (one test discriminates better than the other)
+
+Here's the 4 steps:
+1. AUC as a Pairwise Win-Rate (Mann–Whitney U-Statistic)
+dsads
+2. Accounting for Paired (Correlated) Tests
+3. 
+
 ### Intraclass Correlation Coefficient (ICC)
 
 https://adamsdarwich.github.io/stat4medeng/part_06.html#the-intraclass-correlation-coefficient
