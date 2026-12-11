@@ -271,9 +271,17 @@ textarea,
 	background: #f2f2f2;
 	font-size: 0.82em;
 }
+/* Code blocks: undo the inline-code box above, so lines sit on the block's own background. */
+.prose pre code {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+}
 .prose pre {
 	margin: 1.5em 0;
-	font-size: 0.85em;
+	font-size: 0.8em;
 	line-height: 1.55;
 }
 .prose blockquote {
