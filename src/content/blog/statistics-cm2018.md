@@ -323,7 +323,7 @@ normal, binomial, Poisson, gamma, exponential. They share a known mean–varianc
 
 Linear regression
 
-## Lecture 6 Statistics of Agreement
+## L6 Statistics of Agreement
 
 ### 6.1 Multiple Categories and Weighted Kappa
 
@@ -367,37 +367,122 @@ DeLong's test evaluates:
 - $H_0$: $\text{AUC}_A = \text{AUC}_B$ (both tests have the same discrimination)  
 - $H_a$: $\text{AUC}_A \neq \text{AUC}_B$ (one test discriminates better than the other)
 
-Here's the 4 steps:
-1. AUC as a Pairwise Win-Rate (Mann–Whitney U-Statistic)
-	AUC is simply the **probability that a randomly chosen diseased patient ($X_i$) receives a higher test score than a randomly chosen healthy patient ($Y_j$).**
-	$$
-	\psi(X_i, Y_j) = \begin{cases} 1 & \text{if } X_i > Y_j \\ 0.5 & \text{if } X_i = Y_j \\ 0 & \text{if } X_i < Y_j \end{cases}
-	$$
-The empirical AUC is the average over all $m \times n$ pairs:
-	$$
-	
-	$$
-2. Accounting for Paired (Correlated) Tests
-3. 
+Here's the 3 steps with example
+
+| Patient | Status   | Biomarker A | Biomarker B |
+| ------- | -------- | ----------- | ----------- |
+| D1      | Diseased | 8           | 6           |
+| D2      | Diseased | 6           | 5           |
+| D3      | Diseased | 5           | 4           |
+| H1      | Healthy  | 7           | 4           |
+| H2      | Healthy  | 4           | 4           |
+| H3      | Healthy  | 2           | 2           |
+
+First, AUC as a Pairwise Win-Rate (Mann–Whitney U-Statistic)
+AUC is simply the **probability that a randomly chosen diseased patient ($X_i$) receives a higher test score than a randomly chosen healthy patient ($Y_j$).**
+
+$$
+\psi(X_i, Y_j) = \begin{cases} 1 & \text{if } X_i > Y_j \\ 0.5 & \text{if } X_i = Y_j \\ 0 & \text{if } X_i < Y_j \end{cases}
+$$
+
+The empirical AUC is the average over all $m \times n$ pairs.
+
+We calculate two vectors for both A and B: $V_{10}^A, V_{01}^A, V_{10}^{B},V_{01}^B$, in the example:
+$$
+V_{10}^A = (1,2/3,2/3)\\
+V_{01}^A = (1/3,1, 1)\\
+V_{10}^{B} = (1,1,2/3)\\
+V_{01}^B=(5/6,5/6,1)
+$$
+
+$$
+\widehat{AUC_A}=mean(\psi_A(X_i,Y_j))=mean(V_{10}^A)=mean(V_{01}^A)
+$$
+
+
+Second, Accounting for Paired (Correlated) Tests and DeLong's "Structural Components"
+
+- $S_{10}$: the $2 \times 2$ sample covariance matrix of $(V_{10}^A, V_{10}^B)$ across the $m$ diseased patients.  
+- $S_{01}$: the $2 \times 2$ sample covariance matrix of $(V_{01}^A, V_{01}^B)$ across the $n$ healthy patients.
+- $S = \frac{1}{m} S_{10} + \frac{1}{n} S_{01}$
+
+$$\text{Var}(\widehat{\text{AUC}}_A - \widehat{\text{AUC}}_B) = \text{Var}(\widehat{\text{AUC}}_A) + \text{Var}(\widehat{\text{AUC}}_B) - 2\,\text{Cov}(\widehat{\text{AUC}}_A, \widehat{\text{AUC}}_B)
+$$
+$$
+SE=\sqrt{0.0617+0.0154-2\times 0.0123} \approx 0.229
+$$
+
+Third, Compute Z-score and p-value
+
+$$Z = \frac{0.889 - 0.778}{0.229} \approx 0.485 \implies p \approx 0.63$$
 
 Possible options regarding the problem we mentioned above:
 - Plot the curves
 - Partial AUC (pAUC)
 - Compare at a fixed threshold (McNemar's, exact binomial)
 
+We can also use bootstrapping for the AUC's test.
+
+### 6.3 Bland-Altman Plot
+
 
 ### Intraclass Correlation Coefficient (ICC)
 
 https://adamsdarwich.github.io/stat4medeng/part_06.html#the-intraclass-correlation-coefficient
 
+> The ICC concentrates reliability information into one number. Before calculating it, we need to make some choices:
+> 1. Are all cases judged by the same raters? If so, we use a **two-way model**, which is the most common situation. If each case is assessed by a different set of raters, we use a **one-way model**.
+> 2. Are we interested in **consistency** or **agreement**? Consistency concerns whether the relative ordering is consistent across raters. Agreement also reflects systematic differences between raters.
+> 3. Is the unit of analysis a **single** rating or the **average** of several ratings?
 
-## Seminar 4: Colorectal Cancer
+On **consistency** and **agreement**, here is an example:
+- Rater A: 10, 20, 30
+- Rater B: 15, 25, 35
 
-### Background
+`type = "consistency"`: Checks whether the relative ordering/differences between patients match across raters, ignoring any constant shift. 
+
+Two physical therapists scoring patients' mobility on a 0–100 scale for a research correlation study. Even if Therapist B is consistently 5 points stricter than Therapist A, they rank patients in the exact same order, so the scores are still consistent for studying trends or correlations. In this case, $ICC(C,1)=1$.
+
+`type = "agreement"`: Penalizes systematic differences between raters because the exact numerical value matters.
+
+Two physical therapists measuring the tumour size when a fixed clinical cutoff determines surgery. A consistent +5 mm offset could cause an unnecessary surgery or miss a high-risk patient, so you must test for absolute agreement. In this case, between-patient variance $\hat{\sigma_a}^2=100$, between-rater variance $\hat{\sigma_b}^2=12.5$, residual (random) variance $\hat{\sigma_{\epsilon}}^2=0$, $ICC(A,1)=0.889$
+
+On **single** and **average**:
+- `unit = "single"`: Estimates the reliability of one rater's measurement. In normal hospital workflow only one radiologist reads a patient's X-ray to determine the tumour size.
+- `unit = "average"`: Estimates the reliability of the mean of all k raters' measurements. A clinical trial protocol where every patient's CT scan is independently measured by a panel of 3 radiologists and their average is recorded as the final value. Because averaging cancels out random error, the `average` ICC is always higher than the `single` ICC, but **it is only valid if you actually plan to average k raters in practice.**
+
+So for the example above, $ICC(A,3)=\frac{100}{100+\frac{12.5}{3}+0}=0.960$
+
+### CCC
+
+Here I will calculate the CCC with a simple example.
+
+| Patient | Method X (mm) | Method Y (mm) | $x_i - \bar{x}$ | $y_i - \bar{y}$ | $y_i - x_i$ | $(y_i - x_i)^2$ |
+| ------- | ------------- | ------------- | --------------- | --------------- | ----------- | --------------- |
+| 1       | 13            | 14            | -7              | -10             | 1           | 1               |
+| 2       | 19            | 26            | -1              | +2              | 7           | 49              |
+| 3       | 21            | 26            | +1              | +2              | 5           | 25              |
+| 4       | 27            | 30            | +7              | +6              | 3           | 9               |
+| Mean    | 20            | 24            | 0               | 0               | +4          | 21              |
+
+$\frac{1}{2} \cdot \frac{1}{n}\sum(y_i-x_i)^2$ is the mean squared distance of the point to the line $y=x$
+
+Step 1: Basic stats
+
+Here in Lin's standard plug-in CCC estimator divides variances and covariance by $n$_, rather than_ $n - 1$, so that all three formulas below match exactly. $s_x=5, s_y=6, s_{xy}=28$
+
+Pearson's correlation: $r=\frac{s_{xy}}{s_x s_y}=\frac{28}{30}=0.9333$
+
+Step 2: Standard CCC's formula
+
+
+## S4: Colorectal Cancer
 
 Colorectal cancer is often diagnosed at late stages, which limits treatment options and worsens survival. Earlier detection could improve outcomes. Healthcare data combined with statistical modelling and/or machine learning has shown much promise for early detection from a patient's medical history and biochemistry data. Your job is to carry out the clinical evaluations needed before such a model can be implemented for ==clinical decision support==.
 
-### Task 1: Detection of colorectal cancer in primary care
+### T1: Detection of colorectal cancer in primary care
+
+Regarding "Comparing Two Diagnostic Tests" and "McNemar’s Test"
 
 You are designing a clinical study to evaluate a statistical model for colorectal cancer screening in ==primary care== (everyday healthcare that serves as your first point of contact in the health system for routine checkups, common illnesses, injuries, and ongoing health needs).
 
@@ -485,7 +570,7 @@ Sensitivity and specificity can be compared by **paired discordant-pairs test**.
 
 
 
-### Task 2: Cyfra 21-1 as a biomarker of colorectal cancer
+### T2: Cyfra 21-1 as a biomarker of colorectal cancer
 
 ==Cyfra 21-1== is a circulating tumour biomarker that looks promising for detecting colorectal cancer. Colleagues built a preliminary statistical model for detecting colorectal cancer that includes Cyfra 21-1 among other variables.
 
@@ -567,6 +652,7 @@ $$
 
 ### Minimal Detectable Change (MDC)
 
+Something mentioned at the seminar by the teacher.
 
 
 
@@ -576,7 +662,9 @@ $$
 
 - Investigate the agreement of the CEA measurements across the five assays.
 
-### Task 4: Evaluating a model for early detection of colorectal cancer
+### T4: Evaluating a model for early detection of colorectal cancer
+
+Regarding "Finding an Optimal Threshold"
 
 A ==classification model== for early detection of colorectal cancer was developed from primary care data, then validated on an external, retrospectively collected dataset of 1,000 matched patients with and without a colorectal cancer diagnosis. Data: `data_t4.csv`.
 
@@ -585,11 +673,16 @@ A ==classification model== for early detection of colorectal cancer was develope
 - What conclusions can you draw?
 - Explore and discuss ways to choose an appropriate ==threshold== value, considering the severity of the disease and the serious consequences of missing real colorectal cancer cases.
 
+One caveat: 
+
+The patients are **matched**: for each CRC case the researchers selected a control with similar characteristics, typically age and sex, which gives roughly one control per case. This design has three consequences for the analysis:
+
+- The **prevalence** isn’t set by nature. Here it is 50.7%, while the proportion of primary care patients who actually have CRC is much lower. Sensitivity, specificity, likelihood ratios and AUC do not depend on prevalence and can be carried over to another population, but **PPV, NPV and accuracy cannot.**
+- **Spectrum bias**. In a retrospective case-control sample the controls are often clearly healthy and the cases may include advanced cancers. The model may therefore look better here than on the borderline, early-stage patients it is meant for.
+- **Fewer variables can be judged.** The matching variables cannot be assessed, because cases and controls were selected to be similar on them.
 
 
-## Seminar 1: Human Prion Disease
-
-Due: Sun 20 Sep 2026, 23:59
+## S1: Human Prion Disease
 
 ### Background: Human Prion Disease
 
