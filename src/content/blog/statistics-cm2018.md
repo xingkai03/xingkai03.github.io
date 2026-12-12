@@ -6,7 +6,7 @@ pubDate: 2026-11-12
 
 ref: https://adamsdarwich.github.io/stat4medeng/
 
-## Lecture 1 Basics
+## L1 Basics
 
 ### 1.1 Introduction
 
@@ -453,7 +453,7 @@ On **single** and **average**:
 
 So for the example above, $ICC(A,3)=\frac{100}{100+\frac{12.5}{3}+0}=0.960$
 
-### CCC
+### Lin’s concordance correlation coefficient (CCC)
 
 Here I will calculate the CCC with a simple example.
 
@@ -475,6 +475,29 @@ Pearson's correlation: $r=\frac{s_{xy}}{s_x s_y}=\frac{28}{30}=0.9333$
 
 Step 2: Standard CCC's formula
 
+$$\hat{\rho}_c = \frac{2\,s_{xy}}{s_x^2 + s_y^2 + (\bar{x} - \bar{y})^2} = \frac{2(28)}{25 + 36 + 16} = \frac{56}{77} = \frac{8}{11} \approx \mathbf{0.7273}$$
+
+Look at the gap between Pearson's r (0.9333) and Lin's CCC (0.7273): Pearson's correlation looks very strong because the points follow a linear trend, but CCC drops substantially because the new device has a +4 mm bias and a wider spread.
+
+Step 3: Distance to the Identity Line (y = x) Formula
+
+$$\frac{1}{n}\sum_{i=1}^{4}(y_i - x_i)^2 = 21=(\bar{x} - \bar{y})^2 + s_x^2 + s_y^2 - 2s_{xy}$$
+
+Plus this into the distance version of CCC:
+
+$$\hat{\rho}_c = 1 - \frac{\frac{1}{n}\sum (y_i - x_i)^2}{(\bar{x} - \bar{y})^2 + s_x^2 + s_y^2} = 1 - \frac{21}{16 + 25 + 36} = 1 - \frac{21}{77} = \frac{56}{77} \approx \mathbf{0.7273}$$
+
+Step 4: "Precision $\times$ Accuracy" Breakdown
+
+$$
+\rho_c=r\times C_b
+$$
+Pearson's r is precision. $r=0.9333$ is fairly high precision (only modest random scatter around the best-fit line)
+
+Accuracy / Bias Correction Factor ($C_b$):
+
+$$
+$$
 
 ## S4: Colorectal Cancer
 
@@ -852,9 +875,7 @@ The researchers ran a follow-up parallel study in obese Zucker rats, repeatedly 
 - Model the data to investigate whether the GLP-1 receptor agonist affects the Lee index.
 - Present and discuss your findings.
 
-## Seminar 3: Small Cell Lung Cancer
-
-Due: Sun 15 Nov 2026, 23:59
+## S3: Small Cell Lung Cancer
 
 ### Background: Small Cell Lung Cancer
 
