@@ -1,8 +1,8 @@
 ---
-title: 'Every Lost Round Is a Message'
-description: 'A coin-guessing game where winning rounds and transmitting information fight each other.'
+title: Every Lost Round Is a Message
+description: A coin-guessing game where winning rounds and transmitting information fight each other.
 pubDate: 2025-05-20
-heroImage: '../../assets/blog-placeholder-3.jpg'
+heroImage: ../../assets/every-lost-round-is-a-message.jpg
 ---
 
 One of my tutoring students once asked me a game-theoretic math problem about information encoding. I managed to solve only the first two parts after a long struggle. Later, after looking through several sources, I finally understood the rest parts. So, let's dive in.
